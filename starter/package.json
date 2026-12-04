@@ -1,0 +1,30 @@
+{
+  "name": "gmv-starter",
+  "version": "0.1.0",
+  "description": "Deterministic code-rendered lyric MV starter (engine derived from Nyankomintsu/world-execute-me-lyric-mv, MIT)",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "lyrics": "node tools/lyrics.mjs",
+    "analyze": ".venv\\Scripts\\python tools/analyze_audio.py",
+    "cues": ".venv\\Scripts\\python tools/measure_cues.py",
+    "preview": "node export/server.mjs --open",
+    "storyboard": "node tools/storyboard.mjs",
+    "determinism": "node tools/check_determinism.mjs",
+    "sheet": "node export/export.mjs --sheet out/sheet.png",
+    "export:draft": "node export/export.mjs --width 960 --height 540 --fps 30 --cq 28 --out out/draft_540p30.mp4",
+    "export:preview": "node export/export.mjs --width 1920 --height 1080 --fps 60 --cq 24 --out out/preview_1080p60.mp4",
+    "export:4k": "node export/export.mjs --width 3840 --height 2160 --fps 60 --out out/final_4k60.mp4",
+    "check:flash": ".venv\\Scripts\\python tools/check_flash.py out/preview_1080p60.mp4",
+    "check:sync": ".venv\\Scripts\\python tools/check_sync.py out/preview_1080p60.mp4"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@fontsource/noto-sans-sc": "^5.3.1",
+    "@fontsource/source-serif-4": "^5.3.0",
+    "ffmpeg-static": "^5.3.0",
+    "playwright-core": "^1.63.0"
+  }
+}

@@ -1,0 +1,248 @@
+{
+  "_readme": "gmv-kit starter config. 每个键的 _doc 说明它管什么。颜色 = 状态（PLAN 里定义每个调色板的意思）。",
+  "paths": {
+    "audio": "audio/song.wav",
+    "lrc": "audio/song.lrc",
+    "features": "data/audio_features.json",
+    "lyrics": "data/lyrics.json",
+    "art": "assets/art"
+  },
+  "art": {
+    "_doc": "assets/art/<name>.png，三色剪影（橙/米/黑硬边平涂），加载时自动分色。没有立绘就留空数组。",
+    "names": []
+  },
+  "video": {
+    "width": 3840,
+    "height": 2160,
+    "fps": 60,
+    "previewWidth": 960,
+    "previewHeight": 540,
+    "_exactRaster": "true = 2D layers are rasterised on the CPU instead of the GPU (slower, debugging only).",
+    "exactRaster": false
+  },
+  "timing": {
+    "_doc": "offset>0 makes ALL visuals (lyrics + beat reactions) happen later; lyricOffset shifts lyrics only. keywordSnap: ALL-CAPS lines snap to the nearest beat if within this many seconds (0 = off). Seconds.",
+    "offset": 0,
+    "lyricOffset": 0,
+    "keywordSnap": 0.06,
+    "lyricMaxHold": 4,
+    "lyricSectionGap": 5
+  },
+  "seed": 20261204,
+  "palettes": {
+    "_doc": "Colour is STATE, not decoration  角色名: bg panel raised line text sub mute me meHot meDim err errDim bloom; glow = 辉光倍数, sat = 立绘保留多少颜色。",
+    "base": {
+      "bg": "#262624",
+      "panel": "#1f1e1d",
+      "raised": "#30302e",
+      "line": "#4a4844",
+      "text": "#faf9f5",
+      "sub": "#c2c0b6",
+      "mute": "#7d7b73",
+      "me": "#d97757",
+      "meHot": "#ee8f66",
+      "meDim": "#8a4b36",
+      "err": "#f5506f",
+      "errDim": "#86243c",
+      "bloom": "#ffb08a",
+      "glow": 1,
+      "sat": 1
+    },
+    "hot": {
+      "bg": "#2c2520",
+      "panel": "#241d19",
+      "raised": "#3b312a",
+      "line": "#5e4b3f",
+      "text": "#fffaf1",
+      "sub": "#dccbb9",
+      "mute": "#917d6d",
+      "me": "#ee8552",
+      "meHot": "#ffa066",
+      "meDim": "#a05636",
+      "err": "#f5506f",
+      "errDim": "#86243c",
+      "bloom": "#ffba90",
+      "glow": 1.25,
+      "sat": 1
+    },
+    "off": {
+      "bg": "#222220",
+      "panel": "#161615",
+      "raised": "#302f2c",
+      "line": "#4b4a45",
+      "text": "#e4e2da",
+      "sub": "#aaa89f",
+      "mute": "#6f6e67",
+      "me": "#a09e95",
+      "meHot": "#d2d0c8",
+      "meDim": "#5e5d57",
+      "err": "#a09e95",
+      "errDim": "#55544f",
+      "bloom": "#d0cec6",
+      "glow": 0.45,
+      "sat": 0
+    },
+    "error": {
+      "bg": "#1d1413",
+      "panel": "#160e0d",
+      "raised": "#2d1c1a",
+      "line": "#553331",
+      "text": "#faf9f5",
+      "sub": "#cbb5af",
+      "mute": "#80625d",
+      "me": "#d97757",
+      "meHot": "#ee8f66",
+      "meDim": "#8a4b36",
+      "err": "#f5506f",
+      "errDim": "#8a2440",
+      "bloom": "#ffa8a0",
+      "glow": 1.1,
+      "sat": 0.85
+    },
+    "dead": {
+      "bg": "#050505",
+      "panel": "#050505",
+      "raised": "#0c0c0c",
+      "line": "#161616",
+      "text": "#8a8880",
+      "sub": "#55544f",
+      "mute": "#2c2c2a",
+      "me": "#4a4844",
+      "meHot": "#6a6862",
+      "meDim": "#262624",
+      "err": "#4a4844",
+      "errDim": "#262624",
+      "bloom": "#8a8880",
+      "glow": 0.3,
+      "sat": 0
+    }
+  },
+  "fonts": {
+    "_doc": "mono = 代码/系统, serif = 大字/标题, sans = 界面/歌词条。中文字体：加 cjk 数组，见 references/08_engine.md。全部 SIL OFL，来自 @fontsource。",
+    "mono": {
+      "family": "JetBrains Mono",
+      "pkg": "jetbrains-mono",
+      "weights": [
+        300,
+        400,
+        700,
+        800
+      ]
+    },
+    "serif": {
+      "family": "Source Serif 4",
+      "pkg": "source-serif-4",
+      "weights": [
+        400,
+        600,
+        700,
+        900
+      ],
+      "italic": [
+        400,
+        600
+      ]
+    },
+    "sans": {
+      "family": "Inter",
+      "pkg": "inter",
+      "weights": [
+        400,
+        500,
+        600,
+        700,
+        800
+      ]
+    }
+  },
+  "typing": {
+    "_doc": "Lyric lines are typed as messages. charsPerSec caps speed; maxFraction caps typing time as a share of the line duration.",
+    "charsPerSec": 26,
+    "maxFraction": 0.6,
+    "cursorBlinkHz": 2.5
+  },
+  "glow": {
+    "_doc": "Matte interface, local glow. Bloom strength = (base + low * lowGain + flash * flashGain) * palette.glow, and only SATURATED pixels feed it: between satKnee[0] and satKnee[1] saturation a pixel goes from no bloom to full bloom, so cream / grey UI stays flat while orange and red accents glow.",
+    "base": 0.55,
+    "lowGain": 0.2,
+    "flashGain": 0.8,
+    "threshold": 0,
+    "satKnee": [
+      0.28,
+      0.62
+    ],
+    "radius": 1
+  },
+  "post": {
+    "scanlines": 0.03,
+    "scanlineCount": 360,
+    "vignette": 0.34,
+    "grain": 0.028,
+    "aberration": 0.0005,
+    "flicker": 0,
+    "zoomOnLow": 0.005,
+    "flashStrength": 0.5
+  },
+  "safety": {
+    "_doc": "光敏安全。maxFlash = 全屏闪光上限；preroll = 歌曲前的静音警告页秒数（0 = 不要）。",
+    "maxFlash": 0.7,
+    "preroll": 0,
+    "flashRange": [
+      0,
+      0
+    ]
+  },
+  "reactive": {
+    "_doc": "Beat/onset mapping. strongOnset = minimum onset strength (0..1) that may trigger a secondary accent.",
+    "beatDecay": 6,
+    "onsetDecay": 9,
+    "strongOnset": 0.35
+  },
+  "particles": {
+    "burstCount": 26,
+    "ramp": " .:o0#"
+  },
+  "wireframe": {
+    "lineWidth": 2.2
+  },
+  "export": {
+    "_doc": "codec: auto = h264_nvenc if usable, else libx264.",
+    "codec": "auto",
+    "nvenc": [
+      "-preset",
+      "p7",
+      "-tune",
+      "hq",
+      "-rc",
+      "vbr",
+      "-cq",
+      "20",
+      "-b:v",
+      "0",
+      "-maxrate",
+      "80M",
+      "-bufsize",
+      "160M",
+      "-profile:v",
+      "high",
+      "-bf",
+      "2"
+    ],
+    "x264": [
+      "-preset",
+      "slow",
+      "-crf",
+      "16",
+      "-profile:v",
+      "high"
+    ],
+    "audio": [
+      "-c:a",
+      "aac",
+      "-b:a",
+      "320k"
+    ],
+    "chunkFrames": 60,
+    "browserChannel": "chrome"
+  }
+}
